@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Challenge Game</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+    <section id="dragSection">
+        <button id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+
+        <h2>🍓 Fruit Challenge 🍌</h2>
+        <p>Drag the fruits into the basket! Avoid the vegetables.</p>
+
+        <!-- شريط النقاط والمحاولات -->
+        <div id="statsBar">
+            <div class="stat-box">Score: <span id="score">0</span> / <span id="totalFruits">3</span></div>
+            <div class="stat-box">Lives: <span id="lives">❤️❤️❤️</span></div>
+            <button id="resetBtn" onclick="resetGame()">🔄 Restart</button>
+        </div>
+
+        <div id="gameContent">
+            <h3>Choose Your Items</h3>
+
+            <div id="itemsContainer">
+                <img id="strawberry" src="media/strawberry.jpg" draggable="true" ondragstart="drag(event)" data-type="fruit" alt="Strawberry" title="Strawberry">
+                <img id="banana" src="media/banana.jpg" draggable="true" ondragstart="drag(event)" data-type="fruit" alt="Banana" title="Banana">
+                <img id="pomegranate" src="media/pomegranate.jpg" draggable="true" ondragstart="drag(event)" data-type="fruit" alt="Pomegranate" title="Pomegranate">
+                <img id="zucchini" src="media/zucchini.jpg" draggable="true" ondragstart="drag(event)" data-type="vegetable" alt="Zucchini" title="Zucchini">
+            </div>
+
+            <div id="dropArea"
+                ondragenter="allowDrag(event)"
+                ondragover="allowDrag(event)"
+                ondragleave="dragLeave(event)"
+                ondrop="drop(event)">
+                <h3>🧺 Drop Fruits Here!</h3>
+            </div>
+
+            <p id="message"></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© <span id="year">2026</span> Created with ❤️ by <strong>Dina Adel</strong></p>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/YOUR_USERNAME" target="_blank">LinkedIn</a>
+            <span>|</span>
+            <a href="https://github.com/YOUR_USERNAME" target="_blank">GitHub</a>
+            <span>|</span>
+            <a href="mailto:YOUR_EMAIL@example.com">Email</a>
+        </div>
+    </footer>
+
+    <script src="game.js"></script>
+</body>
+</html>

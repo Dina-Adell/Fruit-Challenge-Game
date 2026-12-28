@@ -1,0 +1,254 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #fff5f8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background-color 0.3s;
+}
+
+#dragSection {
+    position: relative;
+    background-color: rgb(255, 230, 239);
+    color: rgb(98, 45, 75);
+    text-align: center;
+    padding: 45px 20px 30px;
+    margin: 30px auto;
+    width: 85%;
+    max-width: 800px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(112, 52, 84, 0.15);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#themeBtn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgb(112, 52, 84);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+#themeBtn:hover {
+    background: rgb(140, 65, 105);
+}
+
+#dragSection h2 {
+    font-size: 32px;
+    color: rgb(112, 52, 84);
+    margin-bottom: 10px;
+}
+
+#dragSection p {
+    font-size: 18px;
+    margin-top: 0;
+}
+
+#statsBar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.stat-box {
+    background: white;
+    padding: 8px 18px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#resetBtn {
+    background-color: rgb(112, 52, 84);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#resetBtn:hover {
+    background-color: rgb(140, 65, 105);
+    transform: translateY(-2px);
+}
+
+#itemsContainer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#gameContent img {
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 15px;
+    cursor: grab;
+    transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#gameContent img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+#gameContent img:active {
+    cursor: grabbing;
+}
+
+.used {
+    opacity: 0.35;
+    pointer-events: none;
+    filter: grayscale(60%);
+}
+
+#dropArea {
+    width: 85%;
+    min-height: 220px;
+    border: 3px dashed rgb(112, 52, 84);
+    background-color: rgb(255, 250, 220);
+    color: rgb(112, 52, 84);
+    border-radius: 20px;
+    text-align: center;
+    padding: 20px;
+    margin: 25px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s;
+}
+
+#dropArea.drag-over {
+    background-color: #e6ffe6;
+    border-color: #28a745;
+    transform: scale(1.02);
+}
+
+#dropArea h3 {
+    font-size: 22px;
+    width: 100%;
+    margin: 0 0 10px 0;
+}
+
+#message {
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 30px;
+    margin-top: 15px;
+}
+
+footer {
+    background-color: rgb(50, 25, 45);
+    color: white;
+    padding: 20px 15px;
+    text-align: center;
+    font-size: 15px;
+}
+
+footer p {
+    margin: 0 0 8px 0;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.social-links a {
+    color: rgb(255, 200, 220);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* الوضع الليلي (Dark Mode) */
+body.dark-mode {
+    background-color: #1e161b;
+}
+
+body.dark-mode #dragSection {
+    background-color: #2e2028;
+    color: #ffe6ef;
+}
+
+body.dark-mode #dragSection h2 {
+    color: #ffb3d1;
+}
+
+body.dark-mode .stat-box {
+    background-color: #3f2b37;
+    color: #fff;
+}
+
+body.dark-mode #dropArea {
+    background-color: #3a3122;
+    border-color: #ffb3d1;
+    color: #ffe6ef;
+}
+
+/* القصاصات الملونة عند الفوز */
+.confetti {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #dragSection {
+        width: 95%;
+        padding: 50px 10px 25px;
+    }
+
+    #dropArea {
+        width: 95%;
+    }
+
+    #gameContent img {
+        width: 85px;
+        height: 85px;
+    }
+}
