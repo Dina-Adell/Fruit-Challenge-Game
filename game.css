@@ -193,7 +193,6 @@ footer p {
     text-decoration: underline;
 }
 
-/* الوضع الليلي (Dark Mode) */
 body.dark-mode {
     background-color: #1e161b;
 }
@@ -218,7 +217,6 @@ body.dark-mode #dropArea {
     color: #ffe6ef;
 }
 
-/* القصاصات الملونة عند الفوز */
 .confetti {
     position: fixed;
     top: -10px;
