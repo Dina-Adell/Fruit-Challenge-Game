@@ -88,7 +88,6 @@ function toggleTheme() {
     }
 }
 
-// دعم الموبايل: الضغط على الصورة يرميها في السلة مباشرة
 document.querySelectorAll("#itemsContainer img").forEach(img => {
     img.addEventListener("click", () => {
         if (img.classList.contains("used") || lives <= 0 || score >= totalFruits) return;
@@ -100,7 +99,6 @@ document.querySelectorAll("#itemsContainer img").forEach(img => {
     });
 });
 
-// تشغيل صوت بسيط بالـ Web Audio API
 function playSound(type) {
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const oscillator = audioCtx.createOscillator();
@@ -134,7 +132,6 @@ function playSound(type) {
     }
 }
 
-// تبديل أماكن الصور عشوائياً
 function shuffleItems() {
     const container = document.getElementById("itemsContainer");
     const items = Array.from(container.children);
@@ -142,7 +139,6 @@ function shuffleItems() {
     items.forEach(item => container.appendChild(item));
 }
 
-// احتفالية ألوان عند الفوز
 function launchConfetti() {
     const colors = ["#ff4d6d", "#ffb703", "#2ec4b6", "#8338ec", "#ffbe0b", "#06d6a0"];
     for (let i = 0; i < 40; i++) {
@@ -157,7 +153,6 @@ function launchConfetti() {
     }
 }
 
-// إعادة اللعبة
 function resetGame() {
     score = 0;
     lives = 3;
@@ -176,6 +171,4 @@ function resetGame() {
 
     shuffleItems();
 }
-
-// تبديل الأماكن أول ما الصفحة تفتح
 shuffleItems();
